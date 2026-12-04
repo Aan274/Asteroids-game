@@ -60,6 +60,13 @@ def main():
 
             dt = clock.tick(60) / 1000
 
+            for asteroid in asteroids:
+                for shot in shots:
+                    if asteroid.collides_with(shot):
+                        log_event("asteroid_shot")
+                        shot.kill()
+                        asteroid.split()
+
     finally:
         pygame.quit()
 
